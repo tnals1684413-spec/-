@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Inactive Tab Capture Test",
+  "version": "1.0.0",
+  "description": "Tests screenshots captured from an inactive tab using Chrome Debugger.",
+  "permissions": [
+    "debugger"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Inactive Tab Capture Test",
+    "default_popup": "popup.html"
+  }
+}

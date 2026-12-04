@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "CODE LENS",
+  "version": "1.0.0",
+  "description": "선택한 제품과 링크된 홈페이지 정보를 페이지에서 미리봅니다.",
+  "permissions": [
+    "debugger",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "data/products.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "styles/content.css"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ]
+}
