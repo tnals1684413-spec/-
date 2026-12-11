@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CODE LENS 설정</title>
+  <link rel="stylesheet" href="styles/options.css">
+</head>
+<body>
+  <main class="settings-app">
+    <header class="page-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">CL</span>
+        <div>
+          <p class="eyebrow">CODE LENS</p>
+          <h1>설정</h1>
+        </div>
+      </div>
+      <span id="version" class="version"></span>
+    </header>
+
+    <p id="status-message" class="status" role="status" aria-live="polite" hidden></p>
+
+    <section class="settings-card">
+      <p class="eyebrow">PREVIEW</p>
+      <h2>미리보기 동작</h2>
+      <label class="setting-row">
+        <span><strong>CODE LENS 활성화</strong><small>모든 미리보기 동작을 켜거나 끕니다.</small></span>
+        <input id="enabled" type="checkbox">
+      </label>
+      <label class="setting-row">
+        <span><strong>미리보기 패널 표시</strong><small>끄면 링크와 선택 미리보기가 모두 표시되지 않습니다.</small></span>
+        <input id="show-preview" type="checkbox">
+      </label>
+      <label class="setting-row">
+        <span><strong>호버 자동 감지(링크·텍스트)</strong><small>링크와 텍스트 위에 포인터를 올려두면 미리보기를 표시합니다.</small></span>
+        <input id="hover-enabled" type="checkbox">
+      </label>
+      <label class="setting-row">
+        <span><strong>텍스트 선택 미리보기</strong><small>제품명·모델명·게임명 및 URL 선택을 처리합니다.</small></span>
+        <input id="selection-enabled" type="checkbox">
+      </label>
+      <label class="setting-row">
+        <span><strong>드래그 인식</strong><small>텍스트를 드래그해 선택했을 때 미리보기를 표시합니다.</small></span>
+        <input id="drag-enabled" type="checkbox">
+      </label>
+      <label class="setting-row">
+        <span><strong>외부 API 상세 정보 버튼 표시</strong><small>선택한 내장 제품·게임의 Wikipedia 요약 조회를 허용합니다.</small></span>
+        <input id="wikipedia-lookup-enabled" type="checkbox">
+      </label>
+      <label class="delay-setting" for="hover-delay">
+        <span><strong>Hover 표시 지연</strong><small><output id="delay-value">800ms</output></small></span>
+        <input id="hover-delay" type="range" min="100" max="2000" step="100" value="800">
+      </label>
+    </section>
+
+    <section class="settings-card">
+      <p class="eyebrow">PRIVACY & DATA</p>
+      <h2>로컬 데이터</h2>
+      <p class="body-copy">제품·게임 데이터와 업로드 이미지는 이 확장 프로그램의 로컬 저장소에 보관됩니다. 대상 웹사이트를 자동 방문하거나 외부 이미지 요청을 보내지 않습니다.</p>
+      <button id="reset-data" class="danger-button" type="button">사용자 데이터 및 설정 초기화</button>
+    </section>
+
+    <section class="about">
+      <p class="eyebrow">ABOUT</p>
+      <h2>필요한 정보를, 흐름을 끊지 않고.</h2>
+      <p>CODE LENS는 로컬 제품·게임 데이터와 현재 페이지의 링크 정보를 이용하는 Chrome 확장 프로그램입니다. 외부 사이트 자동 방문, 캡처, OG 이미지 및 favicon 요청을 하지 않습니다.</p>
+      <span id="about-version" class="version"></span>
+    </section>
+  </main>
+  <script src="data/user-store.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

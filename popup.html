@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CODE LENS</title>
+  <link rel="stylesheet" href="styles/popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">CL</span>
+        <div>
+          <strong>CODE LENS</strong>
+          <span class="eyebrow">LOCAL CATALOG</span>
+        </div>
+      </div>
+      <label class="switch" aria-label="CODE LENS 전체 활성화">
+        <input id="enabled-toggle" type="checkbox">
+        <span class="switch-track"></span>
+      </label>
+    </header>
+
+    <p id="status-message" class="status" role="status" aria-live="polite" hidden></p>
+
+    <section class="catalog">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MY LIBRARY</p>
+          <h1>데이터 목록</h1>
+        </div>
+        <button id="add-record" class="primary-button compact" type="button">＋ 등록</button>
+      </div>
+
+      <label class="field kind-filter-field">
+        <span class="sr-only">데이터 유형 필터</span>
+        <select id="kind-filter" aria-label="데이터 유형 필터">
+          <option value="all" selected>전체</option>
+          <option value="product">제품</option>
+          <option value="game">게임</option>
+          <option value="website">웹사이트</option>
+          <option value="other">기타</option>
+        </select>
+      </label>
+
+      <label class="search-field">
+        <span class="sr-only">등록 데이터 검색</span>
+        <span aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="이름, 코드, 별칭 검색">
+      </label>
+
+      <div id="record-list" class="record-list" aria-live="polite"></div>
+      <p id="empty-message" class="empty-message" hidden>검색 결과가 없습니다.</p>
+    </section>
+
+    <section id="editor" class="editor" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CATALOG ENTRY</p>
+          <h2 id="editor-title">새 항목 등록</h2>
+        </div>
+        <button id="cancel-edit" class="icon-button" type="button" aria-label="편집 닫기">×</button>
+      </div>
+      <form id="record-form">
+        <label class="field">
+          <span>종류 <b>*</b></span>
+          <select id="field-kind" name="kind">
+            <option value="product">제품</option>
+            <option value="game">게임</option>
+            <option value="website">웹사이트</option>
+            <option value="other">기타</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>이름 <b>*</b></span>
+          <input id="field-name" name="name" maxlength="160" required>
+        </label>
+        <label class="field">
+          <span>코드</span>
+          <input id="field-code" name="code" maxlength="120">
+        </label>
+        <label class="field">
+          <span>설명</span>
+          <textarea id="field-description" name="description" rows="3" maxlength="2000"></textarea>
+        </label>
+        <label class="field">
+          <span>URL</span>
+          <input id="field-url" name="url" inputmode="url" placeholder="https://example.com">
+        </label>
+        <img id="image-preview" class="image-preview" alt="" hidden>
+        <label class="field">
+          <span>확장 프로그램 이미지 경로</span>
+          <input id="field-image-path" name="imagePath" placeholder="images/products/example.webp">
+        </label>
+        <label class="field">
+          <span>로컬 이미지 파일 (최대 256KB)</span>
+          <input id="field-image-file" name="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+        </label>
+        <p id="image-note" class="help-text">내 컴퓨터에서 선택한 이미지는 확장 프로그램 로컬 저장소에 보관됩니다.</p>
+        <button id="clear-image" class="text-button" type="button" hidden>기존 이미지 제거</button>
+        <div class="form-actions">
+          <button class="secondary-button" type="button" id="cancel-form">취소</button>
+          <button class="primary-button" type="submit">저장</button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <div class="backup-actions">
+        <button id="export-data" class="text-button" type="button">백업 내보내기</button>
+        <button id="import-data" class="text-button" type="button">가져오기</button>
+        <input id="backup-file" type="file" accept="application/json,.json" hidden>
+      </div>
+      <button id="open-settings" class="settings-link" type="button">
+        <span aria-hidden="true">⚙</span> 설정
+      </button>
+    </footer>
+  </main>
+  <script src="data/products.js"></script>
+  <script src="data/games.js"></script>
+  <script src="data/user-store.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

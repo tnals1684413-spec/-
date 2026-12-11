@@ -15,17 +15,19 @@
 
 .panel {
   position: fixed;
-  width: min(340px, calc(100vw - 24px));
+  width: min(360px, calc(100vw - 20px));
   max-height: calc(100vh - 16px);
   overflow: auto;
   padding: 16px;
-  border: 1px solid #e4e7ec;
-  border-radius: 12px;
-  background: #ffffff;
-  box-shadow: 0 12px 36px rgba(16, 24, 40, 0.2);
-  color: #101828;
-  font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  border: 1px solid rgba(208, 213, 221, 0.86);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(16, 24, 40, 0.2), 0 2px 8px rgba(16, 24, 40, 0.08);
+  color: #172033;
+  font: 14px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   pointer-events: auto;
+  scrollbar-color: #c4cbd7 transparent;
+  scrollbar-width: thin;
 }
 
 .panel[hidden],
@@ -33,42 +35,85 @@
   display: none;
 }
 
+.panel.is-visible {
+  animation: panel-enter 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.panel.is-closing {
+  pointer-events: none;
+  animation: panel-exit 120ms ease-in both;
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes panel-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(4px) scale(0.99);
+  }
+}
+
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin: -2px 0 12px;
 }
 
 .brand-mark {
-  color: #475467;
-  font-size: 11px;
-  font-weight: 750;
-  letter-spacing: 0.09em;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #667085;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.brand-mark::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #7888ff, #4054d6);
+  content: "";
 }
 
 .close-button {
   display: grid;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   place-items: center;
   border: 0;
-  border-radius: 6px;
-  background: transparent;
+  border-radius: 9px;
+  background: #f2f4f7;
   color: #667085;
   cursor: pointer;
-  font: 22px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font: 21px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  transition: background 120ms ease, color 120ms ease;
 }
 
 .close-button:hover {
-  background: #f2f4f7;
-  color: #101828;
+  background: #e9ecf2;
+  color: #172033;
 }
 
 .close-button:focus-visible,
 .search-button:focus-visible {
-  outline: 2px solid #6172f3;
+  outline: 2px solid #5969e8;
   outline-offset: 2px;
 }
 
@@ -79,108 +124,189 @@
 
 .details {
   display: grid;
-  gap: 7px;
+  gap: 8px;
+  min-width: 0;
+}
+
+.image-frame {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 132px;
+  max-height: 190px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid #eaecf0;
+  border-radius: 13px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(218, 224, 255, 0.72), transparent 62%),
+    linear-gradient(145deg, #f8f9fc, #f1f3f8);
+}
+
+.image-placeholder {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: #98a2b3;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.image-placeholder::before {
+  width: 27px;
+  height: 22px;
+  border: 1.5px solid #b8c0ce;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 70% 33%, #b8c0ce 0 2px, transparent 2.5px),
+    linear-gradient(140deg, transparent 49%, #c7ced9 50% 55%, transparent 56%) 2px 5px / 22px 15px no-repeat;
+  content: "";
 }
 
 .product-image {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  max-height: 160px;
-  margin-bottom: 6px;
-  border-radius: 8px;
+  height: 100%;
   object-fit: contain;
 }
 
-.product-name {
+.image-frame [hidden] {
+  display: none !important;
+}
+
+.product-name,
+.site-title {
+  min-width: 0;
   margin: 0;
-  color: #101828;
+  color: #172033;
   font-size: 17px;
-  font-weight: 650;
-  line-height: 1.3;
+  font-weight: 720;
+  line-height: 1.32;
   overflow-wrap: anywhere;
 }
 
 .product-brand,
-.product-model {
+.product-model,
+.item-description,
+.site-description,
+.site-url {
   margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.product-brand {
+  color: #475467;
+  font-weight: 620;
+}
+
+.product-model,
+.site-url {
   color: #667085;
+  font-size: 12px;
 }
 
-.site-title-row {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 10px;
+.item-description,
+.site-description {
+  color: #475467;
+  white-space: pre-wrap;
 }
 
-.site-favicon {
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
-  border-radius: 4px;
-  object-fit: contain;
+.wikipedia-section {
+  display: grid;
+  gap: 7px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid #eaecf0;
 }
 
-.site-title {
-  min-width: 0;
+.wikipedia-disclosure,
+.wikipedia-status,
+.wikipedia-description,
+.wikipedia-extract,
+.wikipedia-source {
   margin: 0;
-  color: #101828;
-  font-size: 16px;
-  font-weight: 650;
-  line-height: 1.3;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+}
+
+.wikipedia-disclosure,
+.wikipedia-status,
+.wikipedia-description,
+.wikipedia-source {
+  color: #667085;
+  font-size: 12px;
+}
+
+.wikipedia-extract {
+  color: #475467;
+  white-space: pre-wrap;
+}
+
+.wikipedia-title {
+  margin: 2px 0 0;
+  color: #172033;
+  font-size: 15px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.wikipedia-section[hidden],
+.wikipedia-status[hidden] {
+  display: none;
 }
 
 .site-domain {
   margin: 0;
-  color: #3448c5;
+  color: #4859cb;
   font-size: 12px;
-  font-weight: 600;
-}
-
-.site-url {
-  margin: 0;
-  color: #667085;
-  font-size: 11px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.site-description {
-  margin: 2px 0;
-  color: #475467;
+  font-weight: 650;
   overflow-wrap: anywhere;
-}
-
-.website-image {
-  display: block;
-  width: 100%;
-  max-height: 150px;
-  margin-top: 5px;
-  border-radius: 8px;
-  object-fit: contain;
 }
 
 .search-button {
   display: inline-flex;
-  min-height: 36px;
+  min-height: 38px;
   align-items: center;
   justify-content: center;
-  margin-top: 5px;
-  padding: 0 12px;
+  margin-top: 4px;
+  padding: 0 14px;
   border: 0;
-  border-radius: 7px;
-  background: #3448c5;
-  color: #ffffff;
+  border-radius: 10px;
+  background: #4859d6;
+  color: #fff;
   cursor: pointer;
   font: inherit;
-  font-weight: 600;
+  font-weight: 650;
   text-decoration: none;
+  transition: background 120ms ease, transform 120ms ease;
 }
 
 .search-button:hover {
-  background: #2939a3;
+  transform: translateY(-1px);
+  background: #3949bd;
+}
+
+@media (max-width: 360px) {
+  .panel {
+    width: calc(100vw - 16px);
+    padding: 13px;
+    border-radius: 15px;
+  }
+
+  .image-frame {
+    min-height: 108px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel.is-visible,
+  .panel.is-closing {
+    animation-duration: 1ms;
+  }
+
+  .close-button,
+  .search-button {
+    transition: none;
+  }
 }
